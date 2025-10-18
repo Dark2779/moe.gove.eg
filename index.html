@@ -1,0 +1,976 @@
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>المكتبة الالكترونية 2025-2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+/* دعم المتصفحات القديمة */
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+button, select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+:root {
+  --bg-color: #f5f5f5;
+  --text-color: #000;
+  --header-bg: #003366;
+  --card-bg: #fff;
+  --footer-bg: #222;
+
+  /* 🔹 أزرار وروابط (أزرق فاتح) */
+  --btn-bg: #cfe9ff;
+  --btn-hover: #b0dbff;
+  --btn-text: #004080;
+
+  /* 🔹 شارات الفصل الدراسي */
+  --badge-bg: #e9eef5;            /* عادي */
+  --badge-text: #27496d;
+
+  /* 🔹 شارة المناهج المطوّرة (لون مميز) */
+  --badge-modern-bg: #e9fbf1;     /* أخضر فاتح مائل للنعناع */
+  --badge-modern-border: #b7f0d2;
+  --badge-modern-text: #0b5e3c;
+
+  /* ظلال زرقاء للكروت */
+  --card-shadow: rgba(0, 102, 204, 0.5);
+  --card-shadow-hover: rgba(0, 102, 255, 0.7);
+}
+
+.dark-mode {
+  --bg-color: #121212;
+  --text-color: #eee;
+  --header-bg: #1a1a1a;
+  --card-bg: #1e1e1e;
+  --footer-bg: #111;
+
+  --btn-bg: #3a75c4;       /* أزرق أغمق في الداكن */
+  --btn-hover: #2d5a99;
+  --btn-text: #e7f1ff;
+
+  --badge-bg: #2a3342;
+  --badge-text: #d9e6ff;
+
+  --badge-modern-bg: #1e3a2b;
+  --badge-modern-border: #2e6040;
+  --badge-modern-text: #c7ffe6;
+
+  --card-shadow: rgba(0, 102, 204, 0.35);
+  --card-shadow-hover: rgba(0, 102, 255, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  background: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ================= Header ================= */
+header {
+  background-color: var(--header-bg);
+  color: white;
+  padding: 20px 10px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.header-logo { justify-self: start; }
+.header-logo img {
+  height: 80px; width: auto;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.25));
+}
+.header-logo img:hover { opacity: 1; transform: scale(1.05); }
+
+.header-text {
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header-title a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 32px;
+  text-shadow:
+    2px 2px 6px rgba(255,255,255,0.6),
+    -2px -2px 6px rgba(255,255,255,0.4);
+  transition: transform 0.4s ease, text-shadow 0.4s ease;
+  display: inline-block;
+}
+.header-title a:hover {
+  transform: scale(1.05) rotateX(5deg) rotateY(-5deg);
+  text-shadow:
+    3px 3px 8px rgba(255,255,255,0.8),
+    -3px -3px 8px rgba(255,255,255,0.6);
+}
+.header-subtitle {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  color: #e0e0e0;             /* لون أفتح قليلاً لزيادة التباين */
+  opacity: 0.9;               /* وضوح أفضل */
+  letter-spacing: 0.3px;      /* تباعد طفيف بين الحروف */
+  line-height: 1.6;           /* تحسين قابلية القراءة */
+}
+
+
+/* زر تبديل الوضع */
+.toggle-mode {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background .3s ease;
+}
+.toggle-mode:hover { background: var(--btn-hover); }
+
+/* ================= Intro (3D card) ================= */
+.intro-download {
+  display: inline-block;
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0, 102, 204, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  margin: 20px 0;
+  will-change: transform;
+}
+.intro-download:hover,
+.intro-download:active {
+  transform: translateY(-8px) scale(1.05) rotateX(5deg) rotateY(-5deg);
+  box-shadow: 0 12px 25px rgba(0, 102, 255, 0.6);
+}
+.intro-download h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: var(--text-color);
+}
+
+/* زر داخل كارت المقدمة + الأزرار العامة */
+.book-card a,
+.intro-download a,
+.info-card a,
+.toggle-mode {
+  display: inline-block;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background 0.3s ease, transform .15s ease, box-shadow .2s ease;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 102, 204, .12);
+}
+.intro-download a { padding: 12px 20px; font-size: 16px; }
+
+/* أيقونة 📘 قبل النص تلقائيًا */
+.book-card a::before,
+.intro-download a::before,
+.info-card a::before {
+  content: "📘 ";
+  font-size: 16px;
+  margin-left: 5px;
+}
+
+.book-card a:hover,
+.intro-download a:hover,
+.info-card a:hover,
+.toggle-mode:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(0, 102, 255, .22);
+}
+.book-card a:active,
+.intro-download a:active,
+.info-card a:active,
+.toggle-mode:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(0, 102, 255, .18);
+}
+
+/* ================= Filters ================= */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px auto;
+  max-width: 95%;
+  background-color: lightblue; /* أو استخدم #add8e6 */
+  padding: 15px; /* لإضافة مساحة داخلية حول العناصر */
+  border-radius: 10px; /* يعطي شكل دائري ناعم للأطراف لو حابب */
+}
+
+.filters * {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+
+select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  min-width: 160px;
+  width: 100%;
+  max-width: 250px;
+}
+
+/* ================= Books Grid ================= */
+.books-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.book-card {
+  background: var(--card-bg);
+  padding: 16px 16px 18px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.04);
+}
+.book-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 30px var(--card-shadow-hover);
+}
+
+.book-card h3 {
+  margin: 8px 0 6px;
+  color: var(--text-color);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.book-card p {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+/* شارة الفصل الدراسي */
+.term-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid rgba(0,0,0,.06);
+  margin-bottom: 10px;
+}
+.term-badge::before { content: "📚"; }
+
+/* شارة المناهج المطوّرة (لون مميز) */
+.term-badge--modern {
+  background: var(--badge-modern-bg);
+  color: var(--badge-modern-text);
+  border: 1px solid var(--badge-modern-border);
+}
+.term-badge--modern::before { content: "✨"; }
+
+/* ================= Info Cards ================= */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+.info-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 102, 204, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(0,0,0,.04);
+}
+.info-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 102, 204, 0.5);
+}
+.info-card h3 { font-size: 20px; margin-bottom: 10px; }
+.info-card p  { font-size: 14px; color: #888; margin-bottom: 15px; }
+
+/* ================= Footer ================= */
+footer {
+  background: var(--footer-bg);
+  color: #ccc;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+/* ================= Watermark (local) ================= */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://i.ibb.co/xqRQFqBD/Ministry-of-Education-Egypt-logo.jpg') center center no-repeat;
+  background-size: 250px;
+  opacity: 1.05;      /* شفافية العلامة */
+  z-index: -1;        /* خلف المحتوى */
+  pointer-events: none;
+}
+
+/* ================= Mobile ================= */
+@media (max-width: 600px) {
+  .header-title a { font-size: 24px; }
+  .header-subtitle { font-size: 16px; }
+  .book-card h3 { font-size: 16px; }
+  .book-card p { font-size: 13px; }
+  .book-card a { font-size: 14px; }
+}
+
+  .main-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 15px 25px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #0078d7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .main-btn:hover {
+      background: #005a9e;
+/* ============ Responsive Fixes ============ */
+
+/* للأجهزة الصغيرة (الموبايل) */
+@media (max-width: 768px) {
+  header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .header-logo img {
+    height: 60px;
+  }
+
+  .filters {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .books-container {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    padding: 10px;
+  }
+
+  .book-card {
+    padding: 10px;
+  }
+
+  .toggle-mode {
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    bottom: 15px;
+    position: fixed;
+    z-index: 999;
+  }
+
+  .main-btn {
+    width: 90%;
+    font-size: 16px;
+  }
+}
+
+/* للأجهزة اللوحية */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .books-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  header {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+  <header>
+    <!-- Google tag (gtag.js) -->
+    
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-19MVWP20DL');
+    </script>
+
+    <div class="header-logo">
+      <a href="https://moe.gov.eg" target="_blank">
+        <img src="https://i.ibb.co/xqRQFqBD/Ministry-of-Education-Egypt-logo.jpg" alt="شعار الوزارة">
+      </a>
+    </div>
+    <div class="header-text">
+      <div class="header-title">
+        <a href="https://moe.gov.eg" target="_blank">وزارة التربية والتعليم والتعليم الفني</a>
+      </div>
+	  
+	 
+      <div class="header-subtitle">المكتبة الالكترونية - التقييمات</div>
+
+    </div>
+  </header>
+
+  <button class="toggle-mode" onclick="toggleDarkMode()">🌓 تبديل الوضع</button>
+  <button class="main-btn" onclick="window.open('https://ellibrary.moe.gov.eg/', '_blank')">
+  🔗 المكتبة الالكترونية 2025-2026
+</button>
+
+
+ <!---
+ <div class="intro-download">
+    <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/StudentBook2025_2026/intro.pdf" 
+       target="_blank" 
+       download="intro.pdf">📥 تقديم للمناهج المطورة</a>
+  </div>
+--->
+
+
+  <div class="filters">
+    <select id="stage-select">
+	
+      <option value="">اختر المرحلة</option>
+      <option value="الإبتدائية">المرحلة الابتدائية</option>
+      <option value="الإعدادي">المرحلة الإعدادية</option>
+      <option value="ثانوي">المرحلة الثانوية</option>
+    </select>
+    <select id="grade-select" disabled="">
+      <option value="">اختر الصف</option>
+    </select>
+    <select id="term-select" disabled="">
+      <option value="">اختر الفصل الدراسي</option>
+    </select>
+
+    <select id="subject-select" disabled="">
+      <option value="">اختر المادة</option>
+    </select>
+
+    <select id="type-select" disabled="">
+      <option value="">اختر التقييمات</option>
+    </select>
+  </div>
+
+  <div class="books-container" id="books-container"><h3><p>يرجي اختيار المرحلة اولا</p></h3></div>
+  <div class="info-cards" id="info-cards">
+    <div class="info-card">
+      <h3>🎓الكتب</h3>
+      <p>منصة الكتب</p>
+      <a href="../books/">📥 الدخول الآن</a>
+    </div>
+  
+    <div class="info-card">
+      <h3>🎓الفيديوهات</h3>
+      <p>منصة الفيديوهات</p>
+      <a href="../video/">📥 الدخول الآن</a>
+    </div>
+  </div>
+  <footer>جميع الحقوق محفوظة © وزارة التربية والتعليم المصرية 2025</footer>
+
+  <script>
+// بيانات الكتب
+const books = [
+  {stage:"الإبتدائية", grade:"الصف الأول الإبتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary1/Term1/ClassrHomeAssessmentsTest/French1_Prim1_tr1_w1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الأول الإبتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary1/Term1/ClassrHomeAssessmentsTest/French1_Prim1_tr1_w2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الأول الإبتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary1/Term1/ClassrHomeAssessmentsTest/French1_Prim1_tr1_w3.pdf"},
+////////////////////////////////////////
+  {stage:"الإبتدائية", grade:"الصف الثاني الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term1/ClassrHomeAssessmentsTest/French1_Prim2_tr1_w1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الثاني الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term1/ClassrHomeAssessmentsTest/French1_Prim2_tr1_w2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الثاني الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term1/ClassrHomeAssessmentsTest/French1_Prim2_tr1_w3.pdf"},
+/////////////////////////////////////////
+  {stage:"الإبتدائية", grade:"الصف الثالث الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term1/ClassrHomeAssessmentsTest/French1_Prim3_tr1_w1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الثالث الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term1/ClassrHomeAssessmentsTest/French1_Prim3_tr1_w2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الثالث الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term1/ClassrHomeAssessmentsTest/French1_Prim3_tr1_w3.pdf"},
+/////////////////////////////////////////
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/French2_Prim4_tr1_w1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Prim4_TR1_W1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim4_TR1_W1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prim4_TR1_T_W1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/French1_Prim4_tr1_w2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/French2_Prim4_tr1_w2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Italiano_language_Prim4_TR1_W2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prim4_TR1_T_W2-.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/French1_Prim4_tr1_w3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/French2_Prim4_tr1_w3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Prim4_TR1_W3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Espa%C3%B1ol_language_Prim4_TR1_W3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Italiano_languag_prim4_TR1_W3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep4_TR1_T_W3-%20%20.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Prim4_TR1_W4.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim4_TR1_W4.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الرابع الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep2_TR1_T_W4.pdf"},
+////////////////////////////////////////____________________________________________________
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/French1_Prim5_tr1_w1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/French2_Prim5_tr1_w1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Prim5_TR1_W1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim5_TR1_W1.pdf"},
+//___________________________________________________________________________________
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/French1_Prim5_tr1_w2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/French2_Prim5_tr1_w2.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Prim5_TR1_W1.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim5_TR1_W2.pdf"},
+//___________________________________________________________________________________
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/French1_Prim5_tr1_w3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/French2_Prim5_tr1_w3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Prim5_TR1_W3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim5_TR1_W3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Italiano_language_prime5_TR1_W3.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Computer_Arabic_Prim5_TR%201_W%203.pdf"},
+//___________________________________________________________________________________
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Prim5_TR1_W4.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim5_TR1_W4.pdf"},
+  {stage:"الإبتدائية", grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prim5_TR1_T_W4.pdf"},
+////////////////////////////////////// __________________________________________________________________________
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/French1_Prim6_tr1_w1.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/French2_Prim6_tr1_w1.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/Deutsch_language_Prim6_TR1_W1.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim6_TR1_W1.pdf"},
+//___________________________________________________________________________________
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/French1_Prim6_tr1_w2.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/French2_Prim6_tr1_w2.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/Espanol_language_Prime6_TR1_W2.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term1/ClassrHomeAssessmentsTest/Italiano_language_prime5_TR1_W2.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/Italiano_language_Prim6_TR1_W2.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/French1_Prim6_tr1_w3.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/French2_Prim6_tr1_w3.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/Detusch_language_Prim6_TR1_W3.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim6_TR1_W3.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/Italiano_languag_prim%206_TR1_W3%20.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prim6_TR1_T_W3.pdf"},
+//___________________________________________________________________________________
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/Detusch_language_Prim6_TR1_W4.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/Espanol_language_Prim6_TR1_W4.pdf"},
+  {stage:"الإبتدائية",grade:"الصف السادس الابتدائي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prim6_TR1_T_W4.pdf"},
+//////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ 
+  {stage:"الإعدادي", grade:"الصف الاول الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/French1_Prep1_tr1_w1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/French2_Prep1_tr1_w1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory1_TR1_W1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Espanol_language_Preparatory1_TR1_W1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Chineese_language_prep1_TR1_W1.pdf"},
+//___________________________________________________________________________________
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/French1_Prep1_tr1_w2.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/French2_Prep1_tr1_w2.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Italiano_language_Preparatory1_TR1_W2.pdf"},
+//___________________________________________________________________________________
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/French1_Prep1_tr1_w3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/French2_Prep1_tr1_w3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory1_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Espanol_language_Preparatory1_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Chineese_language_prep1_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Italiano_language_Preparatory1_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/computer_arabic_prep1_tr1_3.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإعدادي",grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory1_TR1_W4.pdf"},
+  {stage:"الإعدادي",grade:"الصف الأول الإعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep1_TR1_T_W4.pdf"},
+//////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ 
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/French1_Prep2_tr1_w1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/French2_Prep2_tr1_w1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory2_TR1_W1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Espanol_language_Preparatory2_TR1_W1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Chinese_language_Preparatory2_TR1_W1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep2_TR1_T_W1.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/French1_Prep2_tr1_w2.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/French2_Prep2_tr1_w2.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep2_TR1_T_W2.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/French1_Prep2_tr1_w3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/French2_Prep2_tr1_w3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory2_TR1_W2.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Espanol_language_Preparatory2_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Chineese_language_prep2_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/taliano_language_Preparatory2_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep2_TR1_T_W3.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإعدادي",grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory2_TR1_W4.pdf"},
+  {stage:"الإعدادي",grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep2_TR1_T_W4.pdf"},
+  {stage:"الإعدادي",grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Italiano_language_Preparatory2_TR1_W4.pdf"},
+  {stage:"الإعدادي",grade:"الصف الثاني الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/ClassrHomeAssessmentsTest/Chineese_language_prep2_TR1_W4.pdf"},
+//////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ 
+
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/French1_Prep3_tr1_w1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory3_TR1_W1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Espanol_language_Preparatory3_TR1_W1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/French1_Prep3_tr1_w2.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Italiano_language_Preparatory3_TR1_W1.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/French1_Prep3_tr1_w1.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory3_TR1_W3.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الاسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Espa%C3%B1ol_language_Preparatory3_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Chineese_language_Prep3_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Italiano_language_Preparatory3_TR1_W3.pdf"},
+  {stage:"الإعدادي", grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep3_TR1_T_W3.pdf"},
+ //___________________________________________________________________________________
+  {stage:"الإعدادي",grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Preparatory3_TR1_W4.pdf"},
+  {stage:"الإعدادي",grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Chineese_language_Prep3_TR1_W4.pdf"},
+  {stage:"الإعدادي",grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/Italiano_language_Preparatory3_TR1_W4.pdf"},
+  {stage:"الإعدادي",grade:"الصف الثالث الاعدادي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الرابع",subject:"الكمبيوتر وتكنولوجيا المعلومات والإتصالات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_Prep3_TR1_T_W4.pdf"},
+//////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ 
+
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Arabic_language_Secondary1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الانجليزية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/English_language_Secondary1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"العلوم المتكاملة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated%20science_ARABIC_Sec1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"العلوم المتكاملة باللغة الإنجليزية ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated%20science_English_Sec1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_ARABIC_Sec1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الرياضيات باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_English%20_Sec1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/history_sec1_tr1_t_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة أولى",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/French1_Sec1_tr1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Italiano_language_Secondary1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الإسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/French2_Sec1_tr1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"البرمجة والذكاء الاصطناعي باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_%D9%8DSec1_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التربية الدينية الإسلامية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Islamic_Religious_Education_Sec1_Tr1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التربية الدينية المسيحية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Christian_Religious_Education_Sec1_Tr1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الفلسفة والمنطق",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/PhilosophyANDlogic_ARABIC_Sec1_TR1_ALL_W1.pdf.pdf"},
+ //___________________________________________________________________________________
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Arabic_language_Secondary1_TR1_C_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الانجليزية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/English_language_Secondary1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_ARABIC_Sec1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الرياضيات باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_English%20_Sec1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"التربية الدينية الإسلامية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Islamic_religion_Secondary1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"التربية الدينية المسيحية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Christian_Religious_Education_Sec1_Tr1_w2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"العلوم المتكاملة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"العلوم المتكاملة باللغة الإنجليزية ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/History_Sec1_TR1_T_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"البرمجة والذكاء الاصطناعي باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Computer_ARABIC_Sec1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة أولى",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/French1_Sec1_tr1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/French2_Sec1_tr1_w2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الايطالية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Italiano_language_Secondary1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الإسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary1_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الفلسفة والمنطق",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/PhilosophyANDlogic_ARABIC_Sec1_TR1_ALL_W2.pdf"},
+ //___________________________________________________________________________________
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Arabic_language_Secondary1_TR1_C_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الانجليزية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/English_language_Secondary1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"العلوم المتكاملة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_ARABIC_Sec1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الرياضيات باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_English_Sec1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"التربية الدينية الإسلامية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Islamic_religion_Secondary1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"التربية الدينية المسيحية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Christian_Religious_Education_Sec1_Tr1_w3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"العلوم المتكاملة باللغة الإنجليزية ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W3-1.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/History_Sec1_TR1_T_%20W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"البرمجة والذكاء الاصطناعي باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/ICT_ARABIC_%D9%8DSec1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"البرمجة والذكاء الاصطناعي باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Computer_ENGLISH_%D9%8DSec1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة أولى",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/French1_Sec1_tr1_w3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/French2_Sec1_tr1_w3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Detsch_language_Secondary1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الايطالية لغة ثانية ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Italiano_language_Secondary1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الإسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary1_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الفلسفة والمنطق",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/PhilosophyANDlogic%20_ARABIC_Sec1_TR1_ALL_W3.pdf"},
+ //___________________________________________________________________________________
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"العلوم المتكاملة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_ARABIC_Sec1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الرياضيات باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Math_English_Sec1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"العلوم المتكاملة باللغة الإنجليزية ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/History_Sec1_TR1_T_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"البرمجة والذكاء الاصطناعي باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Computer_ARABIC_Sec1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"البرمجة والذكاء الاصطناعي باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Computer_ENGLISh_Sec1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"اللغة الالمانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"اللغة الإسبانية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary1_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الاول الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الفلسفة والمنطق",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/PhilosophyANDlogic_ARABIC_Sec1_TR1_ALL_W4.pdf"},
+ //////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ 
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Arabic_language_Secondary2_TR1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الانجليزية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/English_language_Secondary2%20_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الفيزياء  باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الفيزياء باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الكيمياء باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_%D9%90ARABIC_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الرياضيات البحتة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure_Mathematics_ARABIC_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الرياضيات البحتة باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure%20Mathematics%20_%20English%20_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"تطبيقات الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Mathematics_Applications_ARABIC_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"تطبيقات الرياضيات باللغة الإنجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Mathematics%20Applications%20_%20English%20_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الرياضيات العامة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General_Mathematics_ARABIC_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الرياضيات العامة باللغة الإنجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General%20Mathematics_%20English%20_Sec2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"علم النفس والاجتماع",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/psychology-sociology-ARABIC-Sec2-TR1-W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/history_sec2_tr1_t_-w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"جغرافيا التنمية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/geography_sec2_tr1_t_-w-1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:" اللغة الإسبانية  لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الألمانية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الإيطالية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Italiano_language_Secondary2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/French1_Sec2_tr1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/French2_Sec2_tr1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التربية الدينية الإسلامية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Islamic_religion_Secondary2_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التربية الدينية المسيحية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Christian_Religious_Education_Sec2_Tr1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"الكيمياء باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W1%20.pdf"},
+ //___________________________________________________________________________________
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"اللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Arabic_language_Secondary2_TR1_C_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"التربية الدينية المسيحية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Christian_Religious_Education_Sec2_Tr1_w2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الانجليزية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/English_language_Secondary2_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الفيزياء  باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الفيزياء باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ENGLISH_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"الكيمياء باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_%D9%90ARABIC_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثاني",subject:"الكيمياء باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W2%20.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/History_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"جغرافيا التنمية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/GEOGRAPHY_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"علم النفس والاجتماع",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/psychology-sociology-ARABIC-Sec2-TR1-W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الرياضيات البحتة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure_Mathematics_ARABIC_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الرياضيات البحتة باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure_Mathematics_English_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الرياضيات العامة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General_Mathematics_ARABIC_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"الرياضيات العامة باللغة الإنجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General_mathematics_ENGLISH_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"تطبيقات الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Mathematics_Applications_ARABIC_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"تطبيقات الرياضيات باللغة الإنجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Mathematics_Applications_ARABIC_Sec2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/French1_Sec2_tr1_w2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/French2_Sec2_tr1_w2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الألمانية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الإيطالية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Italiano_language_Secondary2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:" اللغة الإسبانية  لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary2_TR1_W2.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول", type:"تقييمات الاسبوع الثاني",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary2_TR1_W2.pdf"},
+ //___________________________________________________________________________________
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Arabic_language_Secondary2_TR1_C-W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/English_language_Secondary%202_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"التربية الدينية الإسلامية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Islamic_religion_Secondary2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"التربية الدينية المسيحية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Christian_Religious_Education_Sec2_Tr1_w3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الفيزياء  باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الفيزياء باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ENGLISH_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/History_Sec2_TR1_T_%20W3%20-%20-%20%20-%20.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"جغرافيا التنمية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/GEOGRAPHY_Sec2_TR1_T%20_%20W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"علم النفس والاجتماع",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/psychology-sociology-ARABIC-Sec2-TR1-W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الرياضيات البحتة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure%20Mathematics%20_ARABIC_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الرياضيات البحتة باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure%20Mathematics_English_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الرياضيات العامة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General%20Mathematics_ARABIC_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"الرياضيات العامة باللغة الإنجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General%20Mathematics_ENGLISH_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"تطبيقات الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Mathematics%20Applications_ARABIC_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"تطبيقات الرياضيات باللغة الإنجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Mathematics%20Applications_English_Sec2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة اولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/French1_Sec2_tr1_w3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/French2_Sec2_tr1_w3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الألمانية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الإيطالية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Italiano_language_Secondary2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:" اللغة الإسبانية  لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary2_TR1_W3.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الثالث",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary2_TR1_W3.pdf"},
+//___________________________________________________________________________________
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الكيمياء باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_%D9%90ARABIC_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الكيمياء باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الفيزياء  باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الفيزياء باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"التاريخ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/History_Sec2_TR1_T_%20W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"علم النفس والاجتماع",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/psychology_sociology_ARABIC_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الرياضيات البحتة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure%20Mathematics_ARABIC_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الرياضيات البحتة باللغة الانجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Pure%20Mathematics_English_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الرياضيات العامة باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General%20Mathematics_ARABIC_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"الرياضيات العامة باللغة الإنجليزية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/General%20Mathematics_ENGLISH_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"تطبيقات الرياضيات باللغة العربية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Mathematics%20Applications_ARABIC_Sec2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"اللغة الألمانية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"اللغة الإيطالية  لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Italiano_language_Secondary2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:" اللغة الإسبانية  لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Espanol_language_Secondary2_TR1_W4.pdf"},
+  {stage:"ثانوي", grade:"الصف الثاني الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الرابع",subject:"اللغة الصينية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/Chineese_language_Secondary2_TR1_W4.pdf"},
+ //////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ 
+
+  {stage:"ثانوي", grade:"الصف الثالث الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"االلغة الألمانية لغة تانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/ClassrHomeAssessmentsTest/Deutsch_language_Secondary3_TR1_W1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثالث الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية لغة ثانية",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/ClassrHomeAssessmentsTest/French2_Sec3_tr1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثالث الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"اللغة الفرنسية اللغة الاولي",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/ClassrHomeAssessmentsTest/French1_Sec3_tr1_w1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثالث الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التربية الدينية الإسلامية  ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/ClassrHomeAssessmentsTest/Islamic_Religious_Education_Sec3_Tr1.pdf"},
+  {stage:"ثانوي", grade:"الصف الثالث الثانوي",term:"الفصل الدراسي الاول",type:"تقييمات الاسبوع الاول",subject:"التربية الدينية المسيحية ",link:"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/ClassrHomeAssessmentsTest/Christian_Religious_Education_Sec3_Tr1.pdf"},
+];
+
+// بيانات الكروت الثابتة
+const infoCards = [
+    {
+    title: "🎓الكتب",
+    text: "منصة الكتب",
+    link: "../books/",
+    linkText: "📥 الدخول الآن"
+  },
+ 
+  {
+    title: "🎓الفيديوهات",
+    text: "منصة الفيديوهات",
+    link: "../video/",
+    linkText: "📥 الدخول الآن"
+  },
+ 
+];
+
+const stageSelect = document.getElementById("stage-select");
+const gradeSelect = document.getElementById("grade-select");
+const termSelect = document.getElementById("term-select");
+const subjectSelect = document.getElementById("subject-select");
+const typeSelect = document.getElementById("type-select");
+
+stageSelect.addEventListener("change", function () {
+  const stage = this.value;
+
+  resetSelect(gradeSelect, "اختر الصف");
+  resetSelect(termSelect, "اختر الفصل الدراسي");
+ resetSelect(subjectSelect, "اختر المادة");
+  resetSelect(typeSelect, "اختر التقييمات");
+
+  if (stage) {
+    const grades = [...new Set(books.filter(b => b.stage === stage).map(b => b.grade))];
+    const terms = [...new Set(books.filter(b => b.stage === stage).map(b => b.term))];
+    const subjects = [...new Set(books.filter(b => b.stage === stage).map(b => b.subject))];
+    const types = [...new Set(books.filter(b => b.stage === stage).map(b => b.type))];
+
+    populateSelect(gradeSelect, grades);
+    populateSelect(termSelect, terms);
+    populateSelect(subjectSelect, subjects);
+    populateSelect(typeSelect, types);
+  }
+
+  renderBooks();
+});
+
+gradeSelect.addEventListener("change", renderBooks);
+termSelect.addEventListener("change", renderBooks);
+subjectSelect.addEventListener("change", renderBooks);
+typeSelect.addEventListener("change", renderBooks);
+
+function resetSelect(selectEl, placeholder) {
+  selectEl.innerHTML = `<option value="">${placeholder}</option>`;
+  selectEl.disabled = true;
+}
+
+function populateSelect(selectEl, values) {
+  values.forEach(val => {
+    const option = document.createElement("option");
+    option.value = val;
+    option.textContent = val;
+    selectEl.appendChild(option);
+  });
+  selectEl.disabled = false;
+}
+
+function renderBooks() {
+  const container = document.getElementById("books-container");
+  container.innerHTML = "";
+
+  const selStage = stageSelect.value;
+  const selGrade = gradeSelect.value;
+  const selTerm = termSelect.value;
+  const selSubject = subjectSelect.value;
+  const selType = typeSelect.value;
+
+  if (!selStage) {
+    container.innerHTML = `<h3><p>يرجي اختيار المرحلة اولا</p></H>`;
+    return;
+  }
+
+  const filteredBooks = books.filter(b =>
+    (!selStage || b.stage === selStage) &&
+    (!selGrade || b.grade === selGrade) &&
+    (!selTerm || b.term === selTerm) &&
+    (!selSubject || b.subject === selSubject) &&
+    (!selType || b.type === selType)
+  );
+
+  if (filteredBooks.length === 0) {
+    container.innerHTML = `<p>لم يُعثر على كتب تطابق اختيارك.</p>`;
+  } else {
+    filteredBooks.forEach(book => {
+      const card = document.createElement("div");
+      card.className = "book-card";
+      card.innerHTML = `
+        <div class="term-badge">${book.term}</div>
+        <h3>${book.subject}</h3>
+        <p>${book.grade} - ${book.stage}</p>
+        <p>النوع: ${book.type}</p>
+        <a href="${book.link}" target="_blank">استعراض / تحميل</a>
+      `;
+      container.appendChild(card);
+    });
+  }
+}
+
+
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+}
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark-mode');
+}
+
+
+
+function renderInfoCards() {
+  const container = document.getElementById("info-cards");
+  container.innerHTML = infoCards.map(card => `
+    <div class="info-card">
+      <h3>${card.title}</h3>
+      <p>${card.text}</p>
+      <a href="${card.link}" >${card.linkText}</a>
+    </div>
+  `).join('');
+}
+
+// استدعاء العرض للكروت مباشرة
+renderInfoCards();
+
+// عند تحميل الصفحة لأول مرة
+renderBooks();
+
+
+
+</script>
+
+
+</body></html>
